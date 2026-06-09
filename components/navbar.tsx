@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -98,11 +98,12 @@ export function Navbar() {
               {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
             </button>
             <Link
-              href="/account"
+              href="/login"
               className="hidden rounded-full p-2.5 transition-colors hover:bg-accent sm:block"
               aria-label="Account"
             >
               <User className="size-5" />
+            <span className="sr-only">Account</span>
             </Link>
             <Link
               href="/wishlist"

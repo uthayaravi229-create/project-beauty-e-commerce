@@ -104,7 +104,7 @@ export function Footer() {
               {[Instagram, Facebook, Twitter, Youtube].map((Icon, i) => (
                 <a
                   key={i}
-                  href="#"
+                  href="https://instagram.com/lumiere_beauty" target="_blank" rel="noopener noreferrer"
                   className="grid size-10 place-items-center rounded-full border border-border transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
                   aria-label="Social link"
                 >
@@ -120,16 +120,27 @@ export function Footer() {
                 {col.title}
               </h3>
               <ul className="mt-4 flex flex-col gap-3">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <Link
-                      href="#"
-                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                    >
-                      {link}
-                    </Link>
-                  </li>
-                ))}
+                {col.links.map((link) => {
+                  let href = '#';
+                  if (link === 'Contact Us') href = '/contact';
+                  else if (link === 'Shipping') href = '/shipping';
+                  else if (link === 'Returns') href = '/returns';
+                  else if (link === 'Track Order') href = '/track';
+                  else if (link === 'FAQ') href = '/faq';
+                  else if (link === 'Privacy') href = '/privacy';
+                  else if (link === 'Terms') href = '/terms';
+                  else if (link === 'Cookies') href = '/cookies';
+                  return (
+                    <li key={link}>
+                      <Link
+                        href={href}
+                        className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        {link}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -138,13 +149,13 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-sm text-muted-foreground sm:flex-row">
           <p>© 2026 Lumière Beauty. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="#" className="hover:text-primary">
+            <Link href="/privacy" className="hover:text-primary">
               Privacy
             </Link>
-            <Link href="#" className="hover:text-primary">
+            <Link href="/terms" className="hover:text-primary">
               Terms
             </Link>
-            <Link href="#" className="hover:text-primary">
+            <Link href="/cookies" className="hover:text-primary">
               Cookies
             </Link>
           </div>

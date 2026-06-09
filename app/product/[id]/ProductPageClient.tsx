@@ -198,10 +198,27 @@ export default function ProductPageClient({ product }: ProductPageClientProps) {
             </div>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <button className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-4 font-accent font-semibold text-primary-foreground shadow-luxury transition-transform hover:scale-[1.02] active:scale-95">
+              <button onClick={() => {
+                // Add to cart logic
+                const cartItem = {
+                  id: product.id,
+                  name: product.name,
+                  brand: product.brand,
+                  price: product.price,
+                  image: product.image,
+                  qty,
+                  shade: shades[shade].name,
+                };
+                console.log('Added to cart:', cartItem);
+                // TODO: Implement cart state management (Context API or Zustand)
+              }} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-4 font-accent font-semibold text-primary-foreground shadow-luxury transition-transform hover:scale-[1.02] active:scale-95">
                 <ShoppingBag className="size-5" /> Add to Bag
               </button>
-              <button className="flex-1 rounded-xl border border-foreground bg-foreground py-4 font-accent font-semibold text-background transition-opacity hover:opacity-90">
+              <button onClick={() => {
+                // Buy now logic
+                console.log('Buy now clicked for:', product.name);
+                // TODO: Implement checkout flow
+              }} className="flex-1 rounded-xl border border-foreground bg-foreground py-4 font-accent font-semibold text-background transition-opacity hover:opacity-90">
                 Buy Now
               </button>
             </div>

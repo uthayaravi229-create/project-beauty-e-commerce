@@ -58,7 +58,11 @@ export function ProductCard({ product }: { product: Product }) {
           />
         </button>
 
-        <button className="absolute inset-x-3 bottom-3 flex translate-y-4 items-center justify-center gap-2 rounded-xl bg-foreground py-2.5 text-sm font-medium text-background opacity-0 shadow-soft transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        <button onClick={() => {
+          // Add to cart logic
+          console.log('Added to cart:', product.name);
+          // TODO: Implement cart state management (Context API or Zustand)
+        }} className="absolute inset-x-3 bottom-3 flex translate-y-4 items-center justify-center gap-2 rounded-xl bg-foreground py-2.5 text-sm font-medium text-background opacity-0 shadow-soft transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <ShoppingBag className="size-4" />
           Add to Bag
         </button>

@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useState } from 'react'
 import Image from 'next/image'
@@ -179,7 +179,11 @@ export default function CartPage() {
                   </div>
                 </div>
 
-                <button className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 font-accent font-semibold text-primary-foreground shadow-luxury transition-transform hover:scale-[1.02] active:scale-95">
+                <button onClick={() => {
+                  // Checkout logic
+                  console.log('Checkout clicked with total:', total);
+                  // TODO: Implement checkout flow (payment processing, order confirmation)
+                }} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 font-accent font-semibold text-primary-foreground shadow-luxury transition-transform hover:scale-[1.02] active:scale-95">
                   Checkout <ArrowRight className="size-4" />
                 </button>
                 <Link
